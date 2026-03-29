@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You Living a Life of Compromise? | Move Confident</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --blue-50: #E6F1FB; --blue-100: #B5D4F4; --blue-400: #378ADD;
+    --blue-600: #185FA5; --blue-800: #0C447C; --blue-900: #042C53;
+    --amber-600: #BA7517; --amber-900: #412402; --amber-50: #FAEEDA;
+    --coral-50: #FAECE7; --coral-600: #993C1D; --coral-900: #4A1B0C;
+    --red-50: #FCEBEB; --red-600: #A32D2D; --red-900: #501313;
+    --gray-100: #f5f5f3; --gray-200: #e8e8e4; --gray-400: #888780;
+    --gray-700: #444441; --gray-900: #1a1a18;
+    --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+  }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #f7f6f2; color: var(--gray-900);
+    min-height: 100vh; display: flex;
+    align-items: flex-start; justify-content: center;
+    padding: 2rem 1rem 4rem;
+  }
+  .container { width: 100%; max-width: 600px; }
+
+  /* ── SHARED ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .brand-bar { text-align: center; padding: 2rem 0 1.5rem; }
+  .brand-name {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--blue-600); margin-bottom: 1.5rem;
+  }
+  .brand-name span { display: inline-block; width: 24px; height: 1px; background: var(--blue-400); vertical-align: middle; margin: 0 8px; }
+  .progress-wrap { margin-bottom: 2rem; }
+  .progress-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .progress-label { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); }
+  .progress-track { height: 2px; background: var(--gray-200); border-radius: 1px; }
+  .progress-fill { height: 2px; background: var(--blue-600); border-radius: 1px; transition: width 0.4s ease; }
+  .btn-primary {
+    display: block; width: 100%; padding: 15px;
+    background: var(--blue-800); color: white; border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 14px; font-weight: 500; letter-spacing: 0.04em;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--blue-900); }
+  .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-secondary {
+    padding: 13px 20px; background: transparent;
+    border: 0.5px solid var(--gray-200); border-radius: var(--radius-sm);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 13px; color: var(--gray-400); cursor: pointer;
+  }
+
+  /* ── INTRO ── */
+  .intro-title { font-size: clamp(26px, 5vw, 38px); font-weight: 400; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .intro-title em { font-style: italic; color: var(--blue-600); }
+  .intro-sub { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 15px; color: var(--gray-400); line-height: 1.7; margin-bottom: 2rem; }
+  .meta-row { display: flex; gap: 10px; margin-bottom: 2rem; }
+  .meta-chip { flex: 1; text-align: center; padding: 14px 8px; background: white; border: 0.5px solid var(--gray-200); border-radius: var(--radius-sm); }
+  .meta-chip-num { font-size: 22px; font-weight: 400; color: var(--blue-800); letter-spacing: -0.02em; display: block; }
+  .meta-chip-label { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; color: var(--gray-400); letter-spacing: 0.05em; display: block; margin-top: 2px; }
+
+  /* ── QUIZ ── */
+  .q-text { font-size: clamp(17px, 3vw, 21px); font-weight: 400; line-height: 1.55; letter-spacing: -0.01em; margin-bottom: 1.75rem; }
+  .options-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 1.5rem; }
+  .opt-btn {
+    display: block; width: 100%; text-align: left; padding: 14px 18px;
+    background: white; border: 0.5px solid var(--gray-200); border-radius: var(--radius-sm);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px;
+    color: var(--gray-700); cursor: pointer; transition: all 0.15s; line-height: 1.5;
+  }
+  .opt-btn:hover { background: var(--blue-50); border-color: var(--blue-400); color: var(--blue-800); }
+  .opt-btn.selected { background: var(--blue-50); border-color: var(--blue-600); color: var(--blue-800); font-weight: 500; }
+  .nav-row { display: flex; gap: 10px; }
+  .nav-row .btn-primary { flex: 1; }
+
+  /* ── GATE (name + email before results) ── */
+  .gate-title { font-size: clamp(20px, 4vw, 26px); font-weight: 400; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .gate-sub { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; color: var(--gray-400); line-height: 1.65; margin-bottom: 1.75rem; }
+  .field-group { margin-bottom: 14px; }
+  .field-label { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-400); display: block; margin-bottom: 6px; }
+  .field-input {
+    display: block; width: 100%; padding: 13px 16px;
+    background: white; border: 0.5px solid var(--gray-200); border-radius: var(--radius-sm);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 15px;
+    color: var(--gray-900); outline: none; transition: border-color 0.15s;
+  }
+  .field-input:focus { border-color: var(--blue-600); }
+  .field-input.error { border-color: #E24B4A; }
+  .field-error { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: #E24B4A; margin-top: 4px; display: none; }
+  .field-error.visible { display: block; }
+  .gate-privacy { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 11px; color: var(--gray-400); text-align: center; margin-top: 12px; line-height: 1.6; }
+  .sending-msg { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--blue-600); text-align: center; margin-top: 12px; min-height: 20px; }
+
+  /* ── RESULTS ── */
+  .result-pill { display: inline-block; padding: 5px 14px; border-radius: 20px; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.05em; margin-bottom: 1rem; }
+  .result-score { font-size: 56px; font-weight: 400; letter-spacing: -0.04em; line-height: 1; margin-bottom: 4px; }
+  .result-denom { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--gray-400); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .score-bar-bg { height: 3px; background: var(--gray-200); border-radius: 2px; margin-bottom: 2rem; }
+  .score-bar-fill { height: 3px; border-radius: 2px; transition: width 1s ease; }
+  .result-label { font-size: clamp(22px, 4vw, 30px); font-weight: 400; letter-spacing: -0.02em; margin-bottom: 1rem; }
+  .result-desc { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 15px; color: var(--gray-400); line-height: 1.75; margin-bottom: 1.5rem; }
+  .insight-box { border: 0.5px solid var(--gray-200); border-radius: var(--radius-sm); padding: 18px 20px; margin-bottom: 1.5rem; background: white; }
+  .insight-eyebrow { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 8px; }
+  .insight-text { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 14px; color: var(--gray-700); line-height: 1.7; }
+  .cta-block { background: var(--blue-900); border-radius: var(--radius-md); padding: 2rem; text-align: center; margin-bottom: 10px; }
+  .cta-eyebrow { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--blue-400); margin-bottom: 10px; }
+  .cta-title { font-size: clamp(18px, 3vw, 22px); font-weight: 400; color: white; margin-bottom: 10px; letter-spacing: -0.01em; }
+  .cta-sub { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--blue-100); line-height: 1.65; margin-bottom: 1.5rem; }
+  .cta-link { display: inline-block; padding: 13px 28px; background: white; color: var(--blue-900); border-radius: var(--radius-sm); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-decoration: none; }
+  .cta-link:hover { opacity: 0.9; }
+  .btn-restart { display: block; width: 100%; padding: 13px; background: transparent; border: 0.5px solid var(--gray-200); border-radius: var(--radius-sm); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--gray-400); cursor: pointer; margin-bottom: 2rem; }
+
+  /* ── EMBED SECTION ── */
+  .embed-section { border-top: 0.5px solid var(--gray-200); padding-top: 1.75rem; margin-top: 1rem; }
+  .embed-eyebrow { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gray-400); margin-bottom: 6px; }
+  .embed-title { font-size: 18px; font-weight: 400; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .embed-desc { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--gray-400); line-height: 1.65; margin-bottom: 1.25rem; }
+  .setup-card { background: white; border: 0.5px solid var(--gray-200); border-radius: var(--radius-sm); padding: 18px 20px; margin-bottom: 14px; }
+  .setup-card-title { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 600; color: var(--gray-900); margin-bottom: 10px; }
+  .steps-list { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 13px; color: var(--gray-700); line-height: 1.9; list-style: none; counter-reset: step; }
+  .steps-list li { counter-increment: step; display: flex; gap: 10px; }
+  .steps-list li::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; background: var(--blue-50); color: var(--blue-800); font-size: 11px; font-weight: 600; border-radius: 50%; margin-top: 3px; flex-shrink: 0; }
+  .code-block { background: var(--gray-100); border: 0.5px solid var(--gray-200); border-radius: var(--radius-sm); padding: 14px 16px; font-family: 'Courier New', monospace; font-size: 11px; color: var(--gray-700); word-break: break-all; white-space: pre-wrap; line-height: 1.6; margin-bottom: 10px; }
+  .btn-copy { padding: 9px 18px; background: white; border: 0.5px solid var(--gray-200); border-radius: var(--radius-sm); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--gray-700); cursor: pointer; transition: color 0.15s, border-color 0.15s; }
+  .btn-copy.copied { color: #1D9E75; border-color: #1D9E75; }
+  .note-box { margin-top: 14px; padding: 14px 16px; background: var(--blue-50); border-radius: var(--radius-sm); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 12px; color: var(--blue-800); line-height: 1.65; }
+  .placeholder-highlight { background: #FFF3CD; padding: 1px 4px; border-radius: 3px; font-weight: 600; }
+
+  @media (max-width: 480px) { body { padding: 1rem 1rem 3rem; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ════ INTRO ════ -->
+  <div id="introScreen" class="screen active">
+    <div class="brand-bar">
+      <div class="brand-name"><span></span>Move Confident<span></span></div>
+    </div>
+    <h1 class="intro-title">Are you living a life of <em>compromise?</em></h1>
+    <p class="intro-sub">Pain and fear quietly shape our decisions every day — often without us realizing it. This 10-question quiz helps you see clearly where you are, and what's possible for you.</p>
+    <div class="meta-row">
+      <div class="meta-chip"><span class="meta-chip-num">10</span><span class="meta-chip-label">questions</span></div>
+      <div class="meta-chip"><span class="meta-chip-num">3 min</span><span class="meta-chip-label">to complete</span></div>
+      <div class="meta-chip"><span class="meta-chip-num">Free</span><span class="meta-chip-label">no sign-up</span></div>
+    </div>
+    <button class="btn-primary" onclick="startQuiz()">Begin the quiz</button>
+  </div>
+
+  <!-- ════ QUIZ ════ -->
+  <div id="quizScreen" class="screen">
+    <div class="brand-bar" style="padding-bottom:0.75rem;">
+      <div class="brand-name"><span></span>Move Confident<span></span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-label" id="qMeta">Question 1 of 10</span>
+        <span class="progress-label" id="qPct">0%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <p class="q-text" id="qText"></p>
+    <div class="options-list" id="optionsList"></div>
+    <div class="nav-row">
+      <button class="btn-secondary" id="btnBack" onclick="goBack()" style="display:none;">Back</button>
+      <button class="btn-primary" id="btnNext" onclick="goNext()" disabled>Next question</button>
+    </div>
+  </div>
+
+  <!-- ════ GATE (name + email) ════ -->
+  <div id="gateScreen" class="screen">
+    <div class="brand-bar" style="padding-bottom:0.75rem;">
+      <div class="brand-name"><span></span>Move Confident<span></span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-label">Almost there</span>
+        <span class="progress-label">100%</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    </div>
+    <h2 class="gate-title">Where should we send your results?</h2>
+    <p class="gate-sub">Enter your name and email and we'll show your full results instantly — and send a copy so you can refer back to it.</p>
+    <div class="field-group">
+      <label class="field-label" for="fieldName">Your name</label>
+      <input class="field-input" type="text" id="fieldName" placeholder="First and last name" autocomplete="name" />
+      <div class="field-error" id="errName">Please enter your name.</div>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="fieldEmail">Email address</label>
+      <input class="field-input" type="email" id="fieldEmail" placeholder="you@example.com" autocomplete="email" />
+      <div class="field-error" id="errEmail">Please enter a valid email address.</div>
+    </div>
+    <button class="btn-primary" id="btnSubmitGate" onclick="submitGate()">See my results</button>
+    <div class="sending-msg" id="sendingMsg"></div>
+    <p class="gate-privacy">Your information is kept private and never shared. By submitting, you agree that Move Confident may follow up about your results.</p>
+  </div>
+
+  <!-- ════ RESULTS ════ -->
+  <div id="resultScreen" class="screen">
+    <div class="brand-bar" style="padding-bottom:0.75rem;">
+      <div class="brand-name"><span></span>Move Confident<span></span></div>
+    </div>
+    <div style="margin-bottom:1rem;">
+      <span class="result-pill" id="rPill"></span>
+    </div>
+    <div class="result-score" id="rScore"></div>
+    <div class="result-denom">out of 30</div>
+    <div class="score-bar-bg"><div class="score-bar-fill" id="rBar" style="width:0%"></div></div>
+    <div class="result-label" id="rLabel"></div>
+    <p class="result-desc" id="rDesc"></p>
+    <div class="insight-box">
+      <div class="insight-eyebrow">Your opportunity</div>
+      <div class="insight-text" id="rInsight"></div>
+    </div>
+    <div class="cta-block">
+      <div class="cta-eyebrow">Move Confident Coaching</div>
+      <div class="cta-title">Ready to move with confidence again?</div>
+      <div class="cta-sub">Everyone starts with a free consultation. We get clear on your goals, your limitations, and whether we're the right fit to help — no obligation.</div>
+      <a href="https://www.moveconfident.com/schedule-a-call-now" class="cta-link" target="_blank">Schedule your free call</a>
+    </div>
+    <button class="btn-restart" onclick="restart()">Retake the quiz</button>
+
+    <!-- ── EMBED + EMAILJS SETUP ── -->
+    <div class="embed-section">
+      <div class="embed-eyebrow">Setup guide</div>
+      <div class="embed-title">Activate email results &amp; embed on your site</div>
+      <p class="embed-desc">This quiz uses <strong>EmailJS</strong> — a free service that sends emails directly from the browser, no server required. Follow the steps below to go live.</p>
+
+      <div class="setup-card">
+        <div class="setup-card-title">Step 1 — Create your free EmailJS account</div>
+        <ol class="steps-list">
+          <li>Go to <strong>emailjs.com</strong> and sign up for a free account (200 emails/month free).</li>
+          <li>In the EmailJS dashboard, go to <strong>Email Services → Add New Service</strong> and connect your Gmail or any email provider.</li>
+          <li>Note your <strong>Service ID</strong> (e.g. <code>service_abc123</code>).</li>
+        </ol>
+      </div>
+
+      <div class="setup-card">
+        <div class="setup-card-title">Step 2 — Create an email template</div>
+        <ol class="steps-list">
+          <li>In EmailJS, go to <strong>Email Templates → Create New Template</strong>.</li>
+          <li>Set <strong>To Email</strong> to <code>josiah@moveconfident.com</code>.</li>
+          <li>Set the subject to: <code>New Quiz Result: &#123;&#123;user_name&#125;&#125; — &#123;&#123;result_tier&#125;&#125;</code></li>
+          <li>In the body, paste the template below and save. Note your <strong>Template ID</strong>.</li>
+        </ol>
+        <div class="code-block">New Move Confident Quiz Submission
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Name:      {{user_name}}
+Email:     {{user_email}}
+Submitted: {{timestamp}}
+
+RESULT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Score:     {{score}} / 30
+Tier:      {{result_tier}}
+
+{{result_description}}
+
+THEIR OPPORTUNITY
+{{result_insight}}
+
+ALL 10 ANSWERS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+{{all_answers}}</div>
+      </div>
+
+      <div class="setup-card">
+        <div class="setup-card-title">Step 3 — Add your EmailJS credentials to this file</div>
+        <ol class="steps-list">
+          <li>Open <code>move_confident_quiz.html</code> in a text editor.</li>
+          <li>Find the <code>EMAILJS CONFIG</code> section near the bottom of the file.</li>
+          <li>Replace the three placeholder values with your real IDs from the EmailJS dashboard:</li>
+        </ol>
+        <div class="code-block">const EMAILJS_PUBLIC_KEY = 'd5uGRknRV9O_aoF1R';
+const EMAILJS_SERVICE_ID = 'service_8gtzrqv';
+const EMAILJS_TEMPLATE_ID = 'template_cfn0xhp';</div>
+        <div class="note-box">Your <strong>Public Key</strong> is found in EmailJS under Account → General → Public Key. It looks like <code>user_aBcDeFgHiJk</code>.</div>
+      </div>
+
+      <div class="setup-card">
+        <div class="setup-card-title">Step 4 — Host the file &amp; embed on Google Sites</div>
+        <ol class="steps-list">
+          <li>Upload <code>move_confident_quiz.html</code> to <strong>GitHub Pages</strong> (free) or any static host. Your URL will look like <code>https://yourusername.github.io/move_confident_quiz.html</code>.</li>
+          <li>In Google Sites, click <strong>Insert → Embed → Embed code</strong>.</li>
+          <li>Paste the iframe code below, replacing the src with your hosted URL, then click <strong>Insert</strong>.</li>
+        </ol>
+        <div class="code-block" id="embedCode">&lt;iframe
+  src="YOUR_HOSTED_URL/move_confident_quiz.html"
+  width="100%"
+  height="780"
+  frameborder="0"
+  style="border:none; border-radius:12px;"
+  title="Move Confident Quiz"&gt;
+&lt;/iframe&gt;</div>
+        <button class="btn-copy" id="copyBtn" onclick="copyCode()">Copy embed code</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   EMAILJS CONFIG
+   ═══════════════════════════════════════════ */
+const EMAILJS_PUBLIC_KEY   = 'd5uGRknRV9O_aoF1R';
+const EMAILJS_SERVICE_ID   = 'service_8gtzrqv';
+const EMAILJS_TEMPLATE_ID  = 'template_cfn0xhp';
+const ADMIN_EMAIL          = 'josiah@moveconfident.com';
+
+/* ─── Quiz data ─── */
+const questions = [
+  { text: "How often do you avoid a physical activity you used to enjoy — like hiking, sports, or playing with your grandkids — because of pain or fear of pain?",
+    options: ["Never — I do everything I want", "Occasionally, but I push through", "Regularly — I've cut back noticeably", "I've stopped entirely and accepted it as my new normal"],
+    scores: [0,1,2,3] },
+  { text: "When you feel discomfort during movement or exercise, what's your typical response?",
+    options: ["I understand it and keep moving with confidence", "I slow down and monitor how it feels", "I stop immediately and rest for several days", "I avoid that movement indefinitely"],
+    scores: [0,1,2,3] },
+  { text: "How would you describe your default strategy when pain flares up?",
+    options: ["I keep moving — rest is intentional, not fear-based", "I take extra days off when something feels off", "I frequently rest because I'm afraid of making it worse", "Complete rest is always my answer to any pain"],
+    scores: [0,1,2,3] },
+  { text: "How much has pain or physical limitation disrupted your daily life — things like sitting, climbing stairs, sleeping, or carrying groceries?",
+    options: ["Not at all", "Minor inconvenience — nothing I can't manage", "It disrupts my day fairly often", "It prevents normal daily activities on a regular basis"],
+    scores: [0,1,2,3] },
+  { text: "When you've been told to \"just rest\" or \"take it easy,\" how have you responded?",
+    options: ["I push back and look for a more active approach", "I follow the advice but feel frustrated by it", "I follow it without question", "I've heard it so often I've accepted limitation as permanent"],
+    scores: [0,1,2,3] },
+  { text: "How confident are you in telling the difference between normal discomfort and something that actually requires you to stop?",
+    options: ["Very confident — I understand my body well", "Somewhat confident, but uncertain in the moment", "Not very confident — I tend to assume the worst", "Not at all — any sensation makes me want to stop everything"],
+    scores: [0,1,2,3] },
+  { text: "Think about a movement or activity that causes you pain right now. How do you describe your limitation to yourself?",
+    options: ["Temporary — I'm working through it with a plan", "A setback, but manageable with the right approach", "A chronic issue I've mostly accepted", "A permanent part of who I am now"],
+    scores: [0,1,2,3] },
+  { text: "How has physical limitation affected your confidence and sense of identity?",
+    options: ["Minimal impact — I stay positive and keep moving", "Occasionally frustrating, but I bounce back", "It affects my mood and self-confidence regularly", "I often feel \"broken\" — like my best years are behind me"],
+    scores: [0,1,2,3] },
+  { text: "When symptoms feel worse after exercise, what do you typically do?",
+    options: ["Evaluate what was too much, adjust, and keep going", "Rest a day and see if it improves before deciding", "Stop training for a week or more to be safe", "Quit that activity permanently — it's not worth the risk"],
+    scores: [0,1,2,3] },
+  { text: "Picture your ideal physical life — sprinting in the backyard, playing pickleball, exploring the world on your own two feet. How far does that feel from where you are today?",
+    options: ["Very close — I'm nearly living that life", "Somewhat close — some work to do but I believe it's possible", "Feels distant, though I haven't completely given up", "Like a different lifetime — I've stopped imagining it"],
+    scores: [0,1,2,3] }
+];
+
+const results = [
+  { range:[0,7],   label:"Confident mover",       accent:"#185FA5", bg:"#E6F1FB", text:"#042C53",
+    desc:"You're navigating movement and discomfort with real confidence. You listen to your body, keep moving when it matters, and don't let fear run the show. This is exactly the mindset that leads to long-term physical freedom.",
+    insight:"Your biggest opportunity is sharpening your ability to read your body's signals even more precisely — so you can train closer to your ceiling without unnecessary setbacks. A coaching conversation could help you get there faster." },
+  { range:[8,14],  label:"Cautious but capable",  accent:"#BA7517", bg:"#FAEEDA", text:"#412402",
+    desc:"You're still moving — and that matters. But uncertainty is costing you. Sometimes you back off when you don't need to. Sometimes you push through when a small adjustment would serve you better.",
+    insight:"A clearer framework for what's acceptable discomfort vs. a real warning sign could unlock significant progress. You're closer to confident, pain-free movement than you think — you just need the right playbook and someone in your corner." },
+  { range:[15,21], label:"Living with compromise", accent:"#993C1D", bg:"#FAECE7", text:"#4A1B0C",
+    desc:"Pain and fear have quietly taken over more of your life than you may realize. Activities you once loved have been shelved. Rest has become your default strategy. You've started to accept limitation as permanent — but that's a decision, not a diagnosis.",
+    insight:"Most of what you're experiencing is rooted in uncertainty and fear, not irreversible damage. With the right education, exercise, and mentorship, people in your position make remarkable recoveries. The question isn't whether you can get better — it's when you'll decide to start." },
+  { range:[22,30], label:"Full compromise",        accent:"#A32D2D", bg:"#FCEBEB", text:"#501313",
+    desc:"Physical limitation has become part of your identity. You've stopped asking \"how do I get through this?\" and started accepting \"this is just who I am now.\" That's understandable — and it's also the most costly choice you can make for your long-term quality of life.",
+    insight:"You deserve more than this — and more is genuinely possible. Every limitation you're living with deserves to be challenged with the right support. The path back to an active, confident life starts with a single conversation with someone who actually listens." }
+];
+
+/* ─── State ─── */
+let current = 0;
+let answers = new Array(10).fill(null);
+let userName = '', userEmail = '';
+
+function getResult(total) { return results.find(r => total >= r.range[0] && total <= r.range[1]); }
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); }
+
+/* ─── Intro → Quiz ─── */
+function startQuiz() { current = 0; answers = new Array(10).fill(null); renderQuestion(); show('quizScreen'); }
+
+/* ─── Quiz ─── */
+function renderQuestion() {
+  const q = questions[current];
+  const pct = Math.round((current / questions.length) * 100);
+  document.getElementById('qMeta').textContent = `Question ${current+1} of ${questions.length}`;
+  document.getElementById('qPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('qText').textContent = q.text;
+  document.getElementById('btnBack').style.display = current > 0 ? 'block' : 'none';
+  const btnNext = document.getElementById('btnNext');
+  btnNext.textContent = current === questions.length - 1 ? 'Continue to results' : 'Next question';
+  btnNext.disabled = answers[current] === null;
+
+  const list = document.getElementById('optionsList');
+  list.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn' + (answers[current] === i ? ' selected' : '');
+    btn.textContent = opt;
+    btn.onclick = () => { answers[current] = i; renderQuestion(); };
+    list.appendChild(btn);
+  });
+}
+
+function goNext() {
+  if (answers[current] === null) return;
+  current++;
+  if (current >= questions.length) { show('gateScreen'); }
+  else renderQuestion();
+}
+
+function goBack() { if (current > 0) { current--; renderQuestion(); } }
+
+/* ─── Gate ─── */
+function submitGate() {
+  const nameEl  = document.getElementById('fieldName');
+  const emailEl = document.getElementById('fieldEmail');
+  const errName  = document.getElementById('errName');
+  const errEmail = document.getElementById('errEmail');
+  let valid = true;
+
+  nameEl.classList.remove('error'); errName.classList.remove('visible');
+  emailEl.classList.remove('error'); errEmail.classList.remove('visible');
+
+  if (!nameEl.value.trim()) { nameEl.classList.add('error'); errName.classList.add('visible'); valid = false; }
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(emailEl.value.trim())) { emailEl.classList.add('error'); errEmail.classList.add('visible'); valid = false; }
+  if (!valid) return;
+
+  userName  = nameEl.value.trim();
+  userEmail = emailEl.value.trim();
+
+  const btn = document.getElementById('btnSubmitGate');
+  const msg = document.getElementById('sendingMsg');
+  btn.disabled = true;
+  btn.textContent = 'Sending…';
+  msg.textContent = 'Sending your results…';
+
+  sendEmail()
+    .then(() => { msg.textContent = ''; showResult(); })
+    .catch(() => { msg.textContent = ''; showResult(); }); // still show result even if email fails
+}
+
+/* ─── Email ─── */
+function buildAnswerSummary() {
+  return questions.map((q, i) => {
+    const sel = answers[i];
+    return `Q${i+1}: ${q.text}\nA: ${sel !== null ? q.options[sel] : '(no answer)'}\n`;
+  }).join('\n');
+}
+
+function sendEmail() {
+  const total = answers.reduce((s, a, i) => s + (a !== null ? questions[i].scores[a] : 0), 0);
+  const r = getResult(total);
+  const now = new Date();
+  const timestamp = now.toLocaleString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit', timeZoneName:'short' });
+
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+
+  return emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+    to_email:           ADMIN_EMAIL,
+    user_name:          userName,
+    user_email:         userEmail,
+    timestamp:          timestamp,
+    score:              total,
+    result_tier:        r.label,
+    result_description: r.desc,
+    result_insight:     r.insight,
+    all_answers:        buildAnswerSummary()
+  });
+}
+
+/* ─── Show result ─── */
+function showResult() {
+  const total = answers.reduce((s, a, i) => s + (a !== null ? questions[i].scores[a] : 0), 0);
+  const r = getResult(total);
+  const pct = Math.round((total / 30) * 100);
+
+  document.getElementById('rPill').textContent = r.label;
+  document.getElementById('rPill').style.cssText = `background:${r.bg};color:${r.text};`;
+  document.getElementById('rScore').textContent = total;
+  document.getElementById('rScore').style.color = r.accent;
+  document.getElementById('rLabel').textContent = r.label;
+  document.getElementById('rDesc').textContent = r.desc;
+  document.getElementById('rInsight').textContent = r.insight;
+  document.getElementById('rBar').style.background = r.accent;
+
+  show('resultScreen');
+  setTimeout(() => { document.getElementById('rBar').style.width = pct + '%'; }, 120);
+}
+
+function restart() { userName = ''; userEmail = ''; document.getElementById('fieldName').value = ''; document.getElementById('fieldEmail').value = ''; document.getElementById('btnSubmitGate').disabled = false; document.getElementById('btnSubmitGate').textContent = 'See my results'; document.getElementById('sendingMsg').textContent = ''; startQuiz(); }
+
+/* ─── Copy embed code ─── */
+function copyCode() {
+  navigator.clipboard.writeText(document.getElementById('embedCode').textContent).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copied!'; btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy embed code'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+</script>
+</body>
+</html>
